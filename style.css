@@ -34,10 +34,6 @@ p { margin: .65rem 0; }
 .portrait { display: block; width: 100%; height: auto; border-radius: .65rem; }
 .profiles { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; margin: 1rem 0 0; padding: 0; }
 .chapter { border-top: 1px solid var(--line); padding-block: 1.8rem; scroll-margin-top: 1rem; }
-.timeline { margin: 0; }
-.timeline div { display: grid; grid-template-columns: 4rem 1fr; gap: .65rem; padding-block: .3rem; }
-.timeline dt { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--muted); }
-.timeline dd { margin: 0; }
 .entries article { padding-block: .8rem; }
 .entries article:first-child { padding-top: 0; }
 .entries article + article { border-top: 1px solid var(--line); }
@@ -61,8 +57,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
 .profiles a { display: inline-block; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: .35rem; text-decoration: none; }
 .profiles a:hover { background: #f0f6f6; text-decoration: underline; }
 .chapter h2::after { display: block; width: 2.25rem; height: 2px; margin-top: .55rem; background: var(--accent); content: ""; }
-.timeline div { padding-block: .55rem; }
-.timeline div + div { border-top: 1px solid var(--line); }
 #publications article { border: 0; border-inline-start: 2px solid var(--line); padding: .45rem 0 .55rem .9rem; }
 #publications article + article { margin-top: .8rem; }
 #publications h3 { font-family: Georgia, serif; font-size: 1.19rem; font-weight: 600; }
@@ -73,4 +67,19 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
   .intro { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .85rem; }
   .portrait { grid-row: auto; width: 100%; }
   .intro h1 { font-size: clamp(1.65rem, 6vw, 2.15rem); }
+}
+
+#news h2 { font-family: inherit; font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.3rem); }
+#news h2::after { display: none; }
+.timeline { margin: 0; }
+.timeline div {
+  display: grid;
+  grid-template-columns: clamp(5rem, 19vw, 11rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: .55rem;
+}
+.timeline dt { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline dd { margin: 0; }
+@media (max-width: 38rem) {
+  .timeline div { grid-template-columns: 4.4rem minmax(0, 1fr); gap: .55rem; }
 }
