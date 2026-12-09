@@ -50,3 +50,27 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
   nav { align-items: flex-start; }
   nav div { gap: .35rem .8rem; }
 }
+
+/* Profile and research sections */
+.intro { grid-template-columns: minmax(0, 1fr) 10.5rem; column-gap: 2.5rem; row-gap: 1.25rem; }
+.identity h1 { margin-bottom: .55rem; }
+.affiliation { font-size: 1rem; color: var(--ink); }
+.portrait { aspect-ratio: 1; object-fit: cover; object-position: center 35%; border-radius: 50%; }
+.biography { grid-column: 1 / -1; max-width: 70ch; }
+.biography p + p { margin-top: .85rem; }
+.profiles a { display: inline-block; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: .35rem; text-decoration: none; }
+.profiles a:hover { background: #f0f6f6; text-decoration: underline; }
+.chapter h2::after { display: block; width: 2.25rem; height: 2px; margin-top: .55rem; background: var(--accent); content: ""; }
+.timeline div { padding-block: .55rem; }
+.timeline div + div { border-top: 1px solid var(--line); }
+#publications article { border: 0; border-inline-start: 2px solid var(--line); padding: .45rem 0 .55rem .9rem; }
+#publications article + article { margin-top: .8rem; }
+#publications h3 { font-family: Georgia, serif; font-size: 1.19rem; font-weight: 600; }
+#publications h3 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); }
+#publications h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+#publications article p { font-style: italic; }
+@media (max-width: 38rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .85rem; }
+  .portrait { grid-row: auto; width: 100%; }
+  .intro h1 { font-size: clamp(1.65rem, 6vw, 2.15rem); }
+}
