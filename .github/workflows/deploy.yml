@@ -8,6 +8,7 @@ on:
       - style.css
       - portrait.jpg
       - cv.pdf
+      - Makinde_Mark_Olusanya_CV.pdf
       - .nojekyll
       - .github/workflows/deploy.yml
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
       - name: Stage portfolio files
         run: |
           mkdir _site
-          cp index.html news.html publications.html projects.html style.css portrait.jpg cv.pdf .nojekyll _site/
+          cp index.html news.html publications.html projects.html style.css portrait.jpg cv.pdf Makinde_Mark_Olusanya_CV.pdf .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
